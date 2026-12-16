@@ -2414,11 +2414,30 @@ document.querySelectorAll("[data-history-smooth]").forEach((gallery) => {
   duplicate.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
   duplicate.querySelectorAll("video").forEach((video) => { video.controls = false; });
   track.append(duplicate);
+  const originalFigures = [...group.children];
   const updateSpeed = () => {
-    const distance = group.getBoundingClientRect().width;
+    let distance = group.getBoundingClientRect().width;
+    // Short years (two or three photos) must also fill a whole viewport so
+    // the seamless duplicate never exposes an empty area while it moves.
+    if (gallery.hasAttribute("data-history-fill") && distance > 0) {
+      const viewportWidth = gallery.getBoundingClientRect().width;
+      let changed = false;
+      for (let repeat = 0; distance < viewportWidth && repeat < 10; repeat++) {
+        originalFigures.forEach((figure) => {
+          const copy = figure.cloneNode(true);
+          copy.setAttribute("aria-hidden", "true");
+          copy.inert = true;
+          group.append(copy);
+        });
+        distance = group.getBoundingClientRect().width;
+        changed = true;
+      }
+      if (changed) duplicate.replaceChildren(...[...group.children].map((figure) => figure.cloneNode(true)));
+    }
     track.style.setProperty("--history-loop-duration", `${Math.max(1, distance / 38)}s`);
   };
   new ResizeObserver(updateSpeed).observe(group);
+  if (gallery.hasAttribute("data-history-fill")) new ResizeObserver(updateSpeed).observe(gallery);
   updateSpeed();
 
   const visibleVideos = new Set();
