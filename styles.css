@@ -6477,7 +6477,7 @@ html[lang="zh-CN"] .packages-page-head h2 {
 }
 
 /* A single contact destination replaces public service pricing. */
-.desktop-nav > .nav-contact-cta {
+.header-actions > .nav-contact-cta {
   --sb-angle: 0deg;
   --sb-near: 0;
   position: relative;
@@ -6493,9 +6493,9 @@ html[lang="zh-CN"] .packages-page-head h2 {
   box-shadow: 0 10px 24px -14px rgba(18, 58, 99, .6);
   transition: transform 220ms var(--ease), box-shadow 220ms ease;
 }
-.desktop-nav > .nav-contact-cta::before,
-.desktop-nav > .nav-contact-cta::after { position: absolute; content: ""; pointer-events: none; }
-.desktop-nav > .nav-contact-cta::before {
+.header-actions > .nav-contact-cta::before,
+.header-actions > .nav-contact-cta::after { position: absolute; content: ""; pointer-events: none; }
+.header-actions > .nav-contact-cta::before {
   inset: -1px;
   z-index: 0;
   padding: 1px;
@@ -6507,7 +6507,7 @@ html[lang="zh-CN"] .packages-page-head h2 {
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
 }
-.desktop-nav > .nav-contact-cta::after {
+.header-actions > .nav-contact-cta::after {
   inset: 1px;
   z-index: 0;
   border-radius: 13px;
@@ -6516,8 +6516,8 @@ html[lang="zh-CN"] .packages-page-head h2 {
   transform: none;
   transition: none;
 }
-.desktop-nav > .nav-contact-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -14px rgba(18, 58, 99, .8); }
-.desktop-nav > .nav-contact-cta:focus-visible { color: var(--paper); outline: 2px solid var(--coral); outline-offset: 4px; }
+.header-actions > .nav-contact-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -14px rgba(18, 58, 99, .8); }
+.header-actions > .nav-contact-cta:focus-visible { color: var(--paper); outline: 2px solid var(--coral); outline-offset: 4px; }
 
 .inquiry-modal { position: fixed; inset: 0; z-index: 90; }
 .inquiry-modal[hidden] { display: none; }

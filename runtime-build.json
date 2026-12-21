@@ -7,13 +7,14 @@
     "operations-editorial.css",
     "project-intro-refine.css",
     "detail-typography.css",
-    "site-refine-v47.css"
+    "site-refine-v47.css",
+    "landing.css"
   ],
-  "previousCssRequests": 8,
+  "previousCssRequests": 9,
   "cssRequests": 1,
-  "previousCssBytes": 366951,
-  "cssBytes": 362051,
+  "previousCssBytes": 377187,
+  "cssBytes": 371012,
   "duplicateRulesRemoved": 6,
   "normalizedCssUnchanged": true,
-  "jsBytes": 219886
+  "jsBytes": 219904
 }

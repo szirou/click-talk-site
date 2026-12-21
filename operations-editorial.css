@@ -43,7 +43,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--ink);
-  cursor: zoom-in;
+  cursor: default;
   touch-action: pan-y;
 }
 
@@ -166,6 +166,49 @@
 .operations-image-close:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+@media (min-width: 761px) {
+  #services #content-detail .service-reading-body > .service-reading-section {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(18px, 2vw, 32px);
+  }
+  #services #content-detail .service-reading-body .service-reading-section > .content-reel-copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #services #content-detail .service-reading-body .content-reel-galleries > .content-group-stage[data-content-gallery] {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    background: transparent;
+  }
+  #services #content-detail .service-reading-body .content-reel-galleries > .content-group-stage.is-multi {
+    height: clamp(275px, 29vw, 415px);
+    min-height: 0;
+    overflow: hidden;
+  }
+  #services #content-detail .service-reading-body .content-reel-galleries > .content-process { grid-column: 1 / -1; }
+  #services #operations-detail .service-reading-body > .service-reading-section:has(.operations-photo-grid--single) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: start;
+  }
+  #services #operations-detail .service-reading-section:has(.operations-photo-grid--single) .operations-reel-copy {
+    grid-column: 1;
+  }
+  #services #operations-detail .service-reading-section .operations-photo-grid--single {
+    grid-column: 2;
+    grid-row: 1;
+    justify-items: end;
+    background: transparent;
+  }
+  #services #operations-detail #operations-detail-section-4 .operations-photo-grid--single {
+    align-self: center;
+    justify-items: center;
+  }
 }
 
 @media (max-width: 600px) {

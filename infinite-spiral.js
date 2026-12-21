@@ -12,6 +12,8 @@
     return x * x * (3 - 2 * x);
   };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = window.matchMedia('(max-width: 700px)');
+  phone.addEventListener('change', () => { paint(); start(); });
   // Preserve the original 12-card helix footprint, with more photos inside it.
   const speed = 0.35, spacing = 60, cardWidth = 116, cardHeight = 140;
   const perspective = 1075, rotation = -18, centerScale = 1.16, edgeFade = 0.44, edgeBlur = 6.75;
@@ -46,6 +48,7 @@
   }
   function animate(time) {
     frame = 0;
+    if (phone.matches) return;
     const delta = Math.min((time - previousTime) / 1000, 0.05);
     previousTime = time;
     const desired = visible && !motion.matches && !hovered && !focused && pointerId === null ? speed : 0;
@@ -56,7 +59,7 @@
     if (visible && !document.hidden) frame = requestAnimationFrame(animate);
   }
   function start() {
-    if (frame || !visible || document.hidden) return;
+    if (frame || !visible || document.hidden || phone.matches) return;
     previousTime = performance.now();
     frame = requestAnimationFrame(animate);
   }
@@ -106,7 +109,7 @@
   window.addEventListener('scroll', () => {
     const delta = window.scrollY - lastScrollY;
     lastScrollY = window.scrollY;
-    if (visible && !motion.matches) target += clamp(delta * (speed / 0.55) / (spacing * 2), -1.5, 1.5) * (cards.length / 12);
+    if (visible && !phone.matches && !motion.matches) target += clamp(delta * (speed / 0.55) / (spacing * 2), -1.5, 1.5) * (cards.length / 12);
   }, { passive: true });
   paint();
 })();

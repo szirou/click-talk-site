@@ -82,7 +82,19 @@ const copy = {
     navContact: "Contact",
     navServices: "Team",
     navApproach: "Services",
-    navCareers: "Project",
+    coverPromise: "Creative Content. Real Commerce.",
+    coverGrowth: "Global Growth.",
+    coverContact: "Contact Us",
+    marketCoverage: "Market Coverage",
+    brandPartners: "Brand Partners",
+    marketCount: "Markets",
+    satisfaction: "Client Satisfaction",
+    categoryLabel: "Project category",
+    previewHair: "Compare April and September livestream sales.",
+    previewYoga: "Inside a UK yoga apparel livestream.",
+    previewJewelry: "Showing finish and materials in close-up.",
+    previewCrystal: "Filming the colour and texture of crystals.",
+    navCareers: "Work",
     navPackages: "",
     navSubscriptions: "Subscription Plans",
     navBrowseServices: "Explore all services",
@@ -293,13 +305,13 @@ const copy = {
     servicesSubtitle: "One Connected Approach to Creative Commerce.",
     servicesIntro: "Strategy, content, live commerce and team development working together around the realities of each market.",
     serviceOne: "Operations Strategy",
-    serviceOneBody: "Turning market insights into action. We connect platform operations, product positioning and content planning so brands can enter each market with a practical operating plan.",
+    serviceOneBody: "Launch plans, livestream schedules and weekly performance reviews.",
     serviceTwo: "Content Creation",
-    serviceTwoBody: "Content made to connect. We create product visuals and short-form videos that communicate value, fit the platform and support commerce.",
+    serviceTwoBody: "Video concepts, scripts, filming and final edits.",
     serviceThree: "The Team",
     serviceThreeBody: "The people behind the studio, the live room and every market we enter.",
     serviceFour: "Live Commerce & Market Development",
-    serviceFourBody: "From live engagement to commerce. We connect live shopping strategy, hands-on production and market-specific execution to improve the path from interaction to purchase.",
+    serviceFourBody: "Host preparation, live product demos and local market planning.",
     serviceFive: "Overseas Market Development",
     serviceFiveBody: "Experience across markets, with a current focus on the U.S. market.",
     serviceSix: "Team Training & Development", serviceSixBody: "Building teams that deliver. We provide practical training, operating guidance and hands-on support for content, live commerce and daily execution.",
@@ -599,7 +611,19 @@ const copy = {
     navBrowseServices: "浏览全部服务",
     navBrowseProjects: "浏览全部项目",
     navApproach: "服务",
-    navCareers: "项目",
+    coverPromise: "创意内容。直播电商。",
+    coverGrowth: "全球增长。",
+    coverContact: "联系我们",
+    marketCoverage: "美国市场覆盖",
+    brandPartners: "合作品牌",
+    marketCount: "覆盖市场",
+    satisfaction: "客户满意度",
+    categoryLabel: "项目类别",
+    previewHair: "对比 4 月与 9 月的单场直播销售额",
+    previewYoga: "英国瑜伽服直播如何展示上身效果",
+    previewJewelry: "用直播特写呈现首饰的材质与光泽",
+    previewCrystal: "用短视频呈现水晶的色彩与质感",
+    navCareers: "案例",
     navPackages: "",
     navContact: "联系我们",
     navStartProject: "开始合作",
@@ -807,13 +831,13 @@ const copy = {
     servicesSubtitle: "四大业务板块",
     servicesIntro: "将运营策略、短视频创作、直播与市场发展及团队培训整合为一套完整能力。",
     serviceOne: "运营策略",
-    serviceOneBody: "从平台判断、商品策略到增长节奏，为不同市场建立清晰的运营路径。",
+    serviceOneBody: "从开播计划、直播排期到每周数据复盘。",
     serviceTwo: "短视频创作",
-    serviceTwoBody: "让产品变得可见、有用、容易记住的短视频内容。",
+    serviceTwoBody: "从选题、脚本、拍摄到剪辑成片。",
     serviceThree: "团队介绍",
     serviceThreeBody: "来自工作室、直播间与不同市场的一群真实伙伴。",
     serviceFour: "直播运营与市场发展",
-    serviceFourBody: "结合本地市场经验，连接直播策划、现场执行与成交转化。",
+    serviceFourBody: "从主播准备、产品演示到当地市场规划。",
     serviceFive: "海外市场发展",
     serviceFiveBody: "跨市场积累项目经验，目前重点深耕美国市场。",
     serviceSix: "团队培训", serviceSixBody: "不仅替你执行，也帮助团队建立自己的执行能力。",
@@ -1440,6 +1464,12 @@ function updateGalleryCaptions(language) {
 
 function setLanguage(language) {
   activeLanguage = language;
+  const locale = document.querySelector(".locale-picker");
+  locale.querySelector("[data-current-locale]").textContent = language === "zh" ? "中文" : "EN";
+  if (locale.open) {
+    locale.open = false;
+    locale.querySelector("summary").focus();
+  }
   document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
 
   document.querySelectorAll("[data-copy]").forEach((element) => {
@@ -1491,6 +1521,16 @@ function setLanguage(language) {
 
 langButtons.forEach((button) => {
   button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+const localePicker = document.querySelector(".locale-picker");
+document.addEventListener("pointerdown", event => {
+  if (!localePicker.contains(event.target)) localePicker.open = false;
+});
+localePicker.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    localePicker.open = false;
+    localePicker.querySelector("summary").focus();
+  }
 });
 
 // Share existing destinations and translation keys between desktop and mobile menus.
@@ -1668,6 +1708,10 @@ function openInquiry(trigger = null, updateHash = true) {
 
 function prefillInquiryFromTrigger(trigger) {
   if (!trigger || !inquiryForm) return;
+  const category = inquiryForm.elements.namedItem("project_category");
+  category.disabled = !trigger.dataset.category;
+  category.closest("label").hidden = category.disabled;
+  category.value = trigger.dataset.category || "";
   const isPackageOrder = trigger.matches("[data-package-order]");
   const isCalculatorOrder = trigger.matches("[data-calculator-order]");
   const selectionKey = trigger.dataset.inquirySelectionKey;
@@ -1678,6 +1722,12 @@ function prefillInquiryFromTrigger(trigger) {
   const interest = inquiryForm.elements.namedItem("interest");
   const message = inquiryForm.elements.namedItem("selected_plan");
   if (!message) return;
+  if (trigger.dataset.category) {
+    context.hidden = true;
+    message.value = "";
+    interest.value = requestedInterest;
+    return;
+  }
   if (!isPackageOrder && !isCalculatorOrder && !hasContextSelection) {
     if (context) context.hidden = true;
     message.value = "";
@@ -1798,6 +1848,7 @@ if (inquiryForm) {
       email: String(formData.get("email") || "").trim(),
       company: String(formData.get("company") || "").trim(),
       interest: String(formData.get("interest") || ""),
+      ...(formData.get("project_category") ? {project_category: formData.get("project_category")} : {}),
       selected_plan: String(formData.get("selected_plan") || "").trim(),
       message: String(formData.get("message") || "").trim(),
       _subject: activeLanguage === "zh" ? "Click Talk 项目咨询" : "Click Talk project enquiry",
@@ -2033,10 +2084,11 @@ function renderProjectCase(projectId) {
   document.querySelector("[data-project-role]").textContent = project.role;
   const projectInquiry = document.querySelector("[data-project-inquiry]");
   if (projectInquiry) {
-    projectInquiry.dataset.inquiryInterest = "Live Commerce & Market Development";
-    projectInquiry.dataset.inquirySelection = activeLanguage === "zh"
-      ? `项目：${project.title}`
-      : `Project: ${project.title}`;
+    const category = projectId.charAt(0).toUpperCase() + projectId.slice(1);
+    projectInquiry.dataset.category = category;
+    projectInquiry.querySelector("span").textContent = activeLanguage === "zh" ? "咨询" + project.title + "项目" : "Discuss a " + category + " Project";
+    projectInquiry.dataset.inquiryInterest = projectId === "crystal" ? "Content Creation" : "Live Commerce & Market Development";
+    delete projectInquiry.dataset.inquirySelection;
   }
   const roleLabel = document.querySelector("[data-copy='projectRoleLabel']");
   if (roleLabel) {
@@ -3290,32 +3342,6 @@ if (operationsReel) {
     button.addEventListener("click", () => showOperationsStep(index));
   });
 
-  const viewer = document.createElement("dialog");
-  viewer.className = "operations-image-viewer";
-  viewer.setAttribute("aria-label", "Image preview");
-  viewer.innerHTML = '<button class="operations-image-close" type="button" autofocus aria-label="Close image preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><figure><img alt="" /><figcaption></figcaption></figure>';
-  document.body.append(viewer);
-  const previewImage = viewer.querySelector("img");
-  const previewCaption = viewer.querySelector("figcaption");
-  const closePreview = viewer.querySelector("button");
-  let previewTrigger = null;
-
-  closePreview.addEventListener("click", () => viewer.close());
-  viewer.addEventListener("keydown", (event) => {
-    // Native dialog handles focus and Escape, without reaching the service drawer.
-    if (event.key === "Tab" || event.key === "Escape") event.stopPropagation();
-  });
-  viewer.addEventListener("click", (event) => {
-    if (event.target !== viewer) return;
-    const rect = viewer.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
-  });
-  viewer.addEventListener("close", () => {
-    previewImage.removeAttribute("src");
-    previewCaption.textContent = "";
-    previewTrigger?.focus({ preventScroll: true });
-    previewTrigger = null;
-  });
 
   galleries.forEach((stage) => {
     const cards = [...stage.querySelectorAll(".operations-group-card")];
@@ -3328,25 +3354,10 @@ if (operationsReel) {
     cards.forEach((card) => {
       const portrait = card.classList.contains("is-portrait");
       const image = card.querySelector("img");
-      const button = card.tagName === "BUTTON" ? card : document.createElement("button");
-      if (button !== card) {
-        button.append(image);
-        card.replaceWith(button);
-      }
-      button.type = "button";
-      button.className = `operations-photo${portrait ? " operations-photo--portrait" : ""}`;
-      button.removeAttribute("data-group-card");
-      button.setAttribute("aria-haspopup", "dialog");
-      button.insertAdjacentHTML("beforeend", '<span class="operations-photo-zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M10.5 7.5v6m-3-3h6"/></svg></span>');
-      button.addEventListener("click", () => {
-        previewTrigger = button;
-        previewImage.src = image.currentSrc || image.src;
-        previewImage.alt = image.alt;
-        previewCaption.textContent = image.alt;
-        viewer.setAttribute("aria-label", image.alt);
-        closePreview.setAttribute("aria-label", activeLanguage === "zh" ? "关闭图片预览" : "Close image preview");
-        viewer.showModal();
-      });
+      const figure = document.createElement("figure");
+      figure.className = portrait ? "operations-photo operations-photo--portrait" : "operations-photo";
+      figure.append(image);
+      card.replaceWith(figure);
     });
   });
 
@@ -3465,7 +3476,7 @@ if (contentReel) {
     if (productionGallery && !productionGallery.hidden && !reducedMotion.matches && !hovering && !dragging && !document.hidden) {
       showContentCard(currentIndex + 1);
     }
-  }, 3500);
+  }, 5500);
 
   renderContentGallery(false);
   showContentStep(0, false);
