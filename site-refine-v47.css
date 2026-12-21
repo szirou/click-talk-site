@@ -1,0 +1,306 @@
+/* Mobile, performance and project-layout refinements.
+   Team presentation and the existing 3D ring geometry are intentionally untouched. */
+
+/* The inline icons replace the former external icon-font request. */
+.content-cup-controls button svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Keep the opening cinematic, while allowing the next section to peek into view on phones. */
+.hero--centered .hero-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.hero-actions .hero-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 700 12px/1.25 "Helvetica Neue", Arial, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.hero-actions .hero-action--primary {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+.hero-actions .hero-action--secondary {
+  border-color: rgba(255, 255, 255, .65);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.hero-actions .hero-action--primary:hover { background: #ff927f; }
+.hero-actions .hero-action--secondary:hover { background: var(--cyan); border-color: var(--white); }
+.hero-actions .hero-action:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
+.hero-actions .hero-action svg { flex: 0 0 16px; width: 16px; height: 16px; }
+
+/* New cases should not anchor to content retained from the previous case. */
+#project-detail { overflow-anchor: none; }
+
+@media (max-width: 380px) {
+  .hero-actions .hero-action { gap: 10px; padding-inline: 16px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .hero-action { transition: none; }
+}
+
+@media (max-width: 600px) {
+  .hero.hero--centered {
+    min-height: 0;
+    height: clamp(560px, 88svh, 740px);
+    padding-top: calc(var(--header-h) + 24px);
+    padding-bottom: 70px;
+  }
+
+  .hero--centered .hero-spiral {
+    inset: var(--header-h) 0 34px;
+  }
+
+  .hero--centered .infinite-spiral {
+    touch-action: pan-y;
+  }
+
+  .hero--centered .hero-copy {
+    top: 47%;
+    width: calc(100% - 32px);
+  }
+
+  .hero--centered .eyebrow {
+    margin-bottom: 22px;
+  }
+
+  .hero--centered h1 {
+    font-size: clamp(38px, 10.5vw, 58px);
+  }
+
+  .hero--centered .hero-statement {
+    top: calc(100% + 22px);
+    width: 100%;
+    font-size: clamp(18px, 5.2vw, 25px);
+    line-height: 1.15;
+  }
+
+  .hero--centered .hero-intro-row {
+    top: calc(100% + 76px);
+    gap: 16px;
+  }
+
+  .hero--centered .hero-intro-row p {
+    max-width: 36ch;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .hero--centered .circle-link {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero--centered .hero-footer {
+    right: 18px;
+    left: 18px;
+    font-size: 8px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hero--centered .infinite-spiral {
+    cursor: default;
+    touch-action: pan-y;
+  }
+}
+
+/* A single editorial grid and vertical rhythm across the four case studies. */
+#project-detail .project-detail-panel:is(
+  .project-hair-detail,
+  .project-yoga-detail,
+  .project-jewelry-detail,
+  .project-crystal-detail
+) :is(
+  .hair-project-sections,
+  .yoga-project-sections,
+  .jewelry-project-sections,
+  .crystal-project-sections
+) {
+  width: 100%;
+  margin-inline: auto;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-project-section,
+  .yoga-project-section,
+  .jewelry-project-section,
+  .crystal-project-section
+) {
+  padding-block: clamp(44px, 5vw, 68px);
+  scroll-margin-top: 80px;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-system-section,
+  .yoga-method-section,
+  .jewelry-approach-section,
+  .crystal-lens-section
+) {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: 34px;
+  align-items: start;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-system-list,
+  .yoga-method-list,
+  .jewelry-approach-list,
+  .crystal-direction-list
+) {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-live-section,
+  .yoga-live-section,
+  .case-execution-section,
+  .crystal-story-section
+) {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  column-gap: clamp(32px, 5vw, 72px);
+  row-gap: clamp(30px, 4vw, 48px);
+  align-items: start;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-live-proof,
+  .yoga-live-proof,
+  .case-focus-card
+) {
+  align-self: stretch;
+  min-height: 100%;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-live-evidence,
+  .hair-live-list,
+  .yoga-live-list,
+  .case-execution-list,
+  .crystal-content-list
+) {
+  grid-column: 1 / -1;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-feedback-heading,
+  .yoga-scenes-heading,
+  .case-scenes-heading
+) {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: 24px clamp(32px, 5vw, 72px);
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-feedback-heading,
+  .yoga-scenes-heading,
+  .case-scenes-heading
+) > p {
+  max-width: 54ch;
+  margin: 0;
+  line-height: 1.7;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-feedback-gallery,
+  .yoga-scene-gallery,
+  .case-scene-gallery
+) {
+  margin-top: 0;
+}
+
+#project-detail .project-detail-panel :is(
+  .hair-closing-section,
+  .yoga-closing-section,
+  .case-closing-section
+) {
+  margin-top: 12px;
+}
+
+@media (max-width: 760px) {
+  #project-detail .project-detail-panel:is(
+    .project-hair-detail,
+    .project-yoga-detail,
+    .project-jewelry-detail,
+    .project-crystal-detail
+  ) > .project-detail-copy {
+    width: calc(100% - 32px);
+  }
+
+  #project-detail .project-detail-panel :is(
+    .hair-project-section,
+    .yoga-project-section,
+    .jewelry-project-section,
+    .crystal-project-section
+  ) {
+    padding-block: 34px 40px;
+  }
+
+  #project-detail .project-detail-panel :is(
+    .hair-system-section,
+    .yoga-method-section,
+    .jewelry-approach-section,
+    .crystal-lens-section,
+    .hair-live-section,
+    .yoga-live-section,
+    .case-execution-section,
+    .crystal-story-section,
+    .hair-feedback-heading,
+    .yoga-scenes-heading,
+    .case-scenes-heading
+  ) {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 24px;
+  }
+
+  #project-detail .project-detail-panel :is(
+    .hair-live-proof,
+    .yoga-live-proof,
+    .case-focus-card
+  ) {
+    min-height: 0;
+  }
+
+  #project-detail .project-detail-panel :is(
+    .hair-feedback-heading,
+    .yoga-scenes-heading,
+    .case-scenes-heading
+  ) {
+    margin-bottom: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--centered .infinite-spiral__item {
+    transition: none;
+  }
+}

@@ -61,17 +61,21 @@
     frame = requestAnimationFrame(animate);
   }
   new ResizeObserver(() => { bounds = root.getBoundingClientRect(); paint(); }).observe(root);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) start();
-    else { cancelAnimationFrame(frame); frame = 0; }
-  }, { threshold: 0.02 }).observe(root);
+  window.ClickTalkMotion.observe(root, {
+    start() { visible = true; start(); },
+    stop() {
+      visible = false;
+      autoSpeed = 0;
+      cancelAnimationFrame(frame);
+      frame = 0;
+    },
+  });
   root.addEventListener('mouseenter', () => { hovered = true; });
   root.addEventListener('mouseleave', () => { hovered = false; });
   root.addEventListener('focusin', () => { focused = true; });
   root.addEventListener('focusout', () => { focused = false; });
   root.addEventListener('pointerdown', (event) => {
-    if (!event.isPrimary || event.button !== 0) return;
+    if (!event.isPrimary || event.button !== 0 || event.pointerType === 'touch') return;
     pointerId = event.pointerId;
     lastY = event.clientY;
     target = progress;
@@ -82,6 +86,7 @@
     if (event.pointerId !== pointerId) return;
     target -= (event.clientY - lastY) / spacing * (cards.length / 12);
     lastY = event.clientY;
+    if (motion.matches) { progress = target; paint(); }
   });
   function release(event) {
     if (event.pointerId !== pointerId) return;
@@ -96,17 +101,12 @@
     if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
     event.preventDefault();
     target += event.key === 'ArrowDown' ? 1 : -1;
+    if (motion.matches) { progress = target; paint(); }
   });
   window.addEventListener('scroll', () => {
     const delta = window.scrollY - lastScrollY;
     lastScrollY = window.scrollY;
     if (visible && !motion.matches) target += clamp(delta * (speed / 0.55) / (spacing * 2), -1.5, 1.5) * (cards.length / 12);
   }, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { cancelAnimationFrame(frame); frame = 0; }
-    else start();
-  });
-  window.addEventListener('pagehide', () => { cancelAnimationFrame(frame); frame = 0; });
-  window.addEventListener('pageshow', start);
   paint();
 })();

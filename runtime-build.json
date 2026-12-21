@@ -1,0 +1,19 @@
+{
+  "cssSources": [
+    "styles.css",
+    "hero-glitch-text.css",
+    "mobile-responsive.css",
+    "inquiry-feedback.css",
+    "operations-editorial.css",
+    "project-intro-refine.css",
+    "detail-typography.css",
+    "site-refine-v47.css"
+  ],
+  "previousCssRequests": 8,
+  "cssRequests": 1,
+  "previousCssBytes": 366951,
+  "cssBytes": 362051,
+  "duplicateRulesRemoved": 6,
+  "normalizedCssUnchanged": true,
+  "jsBytes": 219886
+}

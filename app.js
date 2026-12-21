@@ -93,6 +93,7 @@ const copy = {
     heroStatement: "Creative Content. Real Commerce. Global Growth.",
     heroIntro: "We bring together strategy, content production, live commerce and team development to help brands connect with audiences and grow across markets.",
     heroFooter: "TIKTOK SHOP / CONTENT / LIVE / CREATORS / CROSS-BORDER COMMERCE",
+    heroFilmMore: "Film More",
     heroSignalLive: "LIVE SYSTEM",
     heroArtCaption: "Good conversations travel.",
     heroGalleryLabel: "Project photo spiral gallery",
@@ -245,6 +246,14 @@ const copy = {
     hairFeedbackCaptionFive: "An engaging opening and natural presentation",
     hairFeedbackCaptionSix: "Customers appreciate the look and length",
     hairFeedbackOpen: "View full feedback ↗",
+    hairFeedbackPause: "Pause playback",
+    hairFeedbackResume: "Continue playback",
+    inquirySelection: "Selected service / project",
+    consultationTitle: "Have a project in mind?",
+    consultationBody: "Tell us what you are working on and we will suggest a practical next step.",
+    serviceInquiryCta: "Discuss this service",
+    projectConsultationTitle: "Want to build something similar?",
+    projectInquiryCta: "Discuss this project",
     caseHairHeadline: "Make product choice easier to trust.",
     caseHairOverview: "We connected product education, host-led demonstration and day-to-day live operations for a hair and wigs business.",
     caseHairResult: "Approx. US$100,000+",
@@ -492,7 +501,7 @@ const copy = {
     packageQuestionTwo: "How does the workflow start?",
     packageQuestionThree: "Can the plan grow with us?",
     packageQuestionFour: "How do we order?",
-    packageAnswerFour: "Use the button on the left to email Click Talk. We will reply with availability and a tailored scope.",
+    packageAnswerFour: "Use the button on the left to send your plan enquiry through our form. You can also email us from the contact panel.",
     packageBack: "Back to partnership plans",
     packageCommercialsKicker: "FLEXIBLE WAYS TO WORK",
     packageCommercialsTitle: "Add-ons & engagement models",
@@ -543,7 +552,7 @@ const copy = {
     calculatorFreelancerNote: "+ Too much headache & back-and-forth",
     calculatorYourTitle: "With Click Talk",
     calculatorYourNote: "Save your money, time & headache",
-    calculatorOrder: "ORDER THIS PLAN",
+    calculatorOrder: "DISCUSS THIS ESTIMATE",
     footerPrompt: "Let's get the world talking.",
     footerHeadline: "Have a project\nin mind?",
     footerStartProject: "Start a project",
@@ -598,6 +607,7 @@ const copy = {
     heroStatement: "让文化被看见。让品牌走向世界。",
     heroIntro: "Click Talk 连接文化、内容与商业，为有全球野心的品牌创造持续增长。",
     heroFooter: "TIKTOK SHOP / 内容 / 直播 / 达人 / 跨境电商",
+    heroFilmMore: "了解更多",
     heroSignalLive: "实时系统",
     heroArtCaption: "让对话，走得更远。",
     heroGalleryLabel: "项目照片螺旋图集",
@@ -750,6 +760,14 @@ const copy = {
     hairFeedbackCaptionFive: "自然的内容表达与吸引人的开场",
     hairFeedbackCaptionSix: "顾客认可产品造型与长度",
     hairFeedbackOpen: "查看完整反馈 ↗",
+    hairFeedbackPause: "暂停播放",
+    hairFeedbackResume: "继续播放",
+    inquirySelection: "所选服务 / 项目",
+    consultationTitle: "有项目想法吗？",
+    consultationBody: "告诉我们你正在推进的事情，我们会一起梳理一个务实的下一步。",
+    serviceInquiryCta: "咨询这项服务",
+    projectConsultationTitle: "想做一个类似的项目？",
+    projectInquiryCta: "咨询这个项目",
     caseHairHeadline: "让产品选择更值得信任。",
     caseHairOverview: "通过产品教育、主播演示与日常直播运营，帮助消费者更清楚地理解假发产品。",
     caseHairResult: "约 US$100,000+",
@@ -996,7 +1014,7 @@ const copy = {
     packageQuestionTwo: "合作会如何开始？",
     packageQuestionThree: "之后可以升级吗？",
     packageQuestionFour: "如何订购？",
-    packageAnswerFour: "点击左侧按钮发送邮件，我们会回复可合作时间与适合你的服务范围。",
+    packageAnswerFour: "点击左侧按钮通过咨询表单告诉我们你感兴趣的方案。也可以在联系窗口中直接发邮件。",
     packageBack: "返回合作套餐",
     packageCommercialsKicker: "灵活合作方式",
     packageCommercialsTitle: "增值服务与合作模式",
@@ -1047,7 +1065,7 @@ const copy = {
     calculatorFreelancerNote: "+ 沟通成本与反复修改更多",
     calculatorYourTitle: "Click Talk 为你提供",
     calculatorYourNote: "节省预算、时间与沟通成本",
-    calculatorOrder: "订购这个方案",
+    calculatorOrder: "咨询这个估价",
     footerPrompt: "让世界聊起你的品牌。",
     footerHeadline: "下一步，\n一起走向世界。",
     footerStartProject: "聊聊你的项目",
@@ -1635,6 +1653,7 @@ let inquiryPreviousHash = "";
 
 function openInquiry(trigger = null, updateHash = true) {
   if (!inquiryModal) return;
+  prefillInquiryFromTrigger(trigger);
   inquiryReturnFocus = trigger;
   inquiryPreviousHash = window.location.hash === "#contact" ? "" : window.location.hash;
   inquiryModal.hidden = false;
@@ -1645,6 +1664,73 @@ function openInquiry(trigger = null, updateHash = true) {
     inquiryModal.classList.add("is-open");
     inquiryModal.querySelector(".inquiry-close")?.focus();
   });
+}
+
+function prefillInquiryFromTrigger(trigger) {
+  if (!trigger || !inquiryForm) return;
+  const isPackageOrder = trigger.matches("[data-package-order]");
+  const isCalculatorOrder = trigger.matches("[data-calculator-order]");
+  const selectionKey = trigger.dataset.inquirySelectionKey;
+  const selection = selectionKey ? copy[activeLanguage][selectionKey] : trigger.dataset.inquirySelection;
+  const requestedInterest = trigger.dataset.inquiryInterest;
+  const hasContextSelection = Boolean(selection || requestedInterest);
+  const context = inquiryForm.querySelector("[data-inquiry-context]");
+  const interest = inquiryForm.elements.namedItem("interest");
+  const message = inquiryForm.elements.namedItem("selected_plan");
+  if (!message) return;
+  if (!isPackageOrder && !isCalculatorOrder && !hasContextSelection) {
+    if (context) context.hidden = true;
+    message.value = "";
+    return;
+  }
+  message.closest('[data-inquiry-context]').hidden = false;
+
+  if (hasContextSelection && !isPackageOrder && !isCalculatorOrder) {
+    if (interest && requestedInterest) {
+      const matchingOption = Array.from(interest.options).find((option) => option.value === requestedInterest);
+      interest.value = matchingOption ? requestedInterest : "Other";
+    }
+    const contextLabel = String(selection || requestedInterest).replace(/\s+/g, " ").trim();
+    message.value = activeLanguage === "zh"
+      ? `咨询内容：${contextLabel}`
+      : `Enquiry context: ${contextLabel}`;
+    return;
+  }
+
+  if (isPackageOrder) {
+    const title = packageDetail?.querySelector('[data-package-field="title"]')?.textContent.trim();
+    const price = packageDetail?.querySelector('[data-package-field="price"]')?.textContent.trim();
+    const term = packageDetail?.querySelector('[data-package-field="term"]')?.textContent.trim();
+    if (interest && !interest.value) interest.value = "Other";
+    message.value = activeLanguage === "zh"
+      ? `我想了解「${title || "合作方案"}」合作方案（${price || ""}${term ? `，${term}` : ""}）。请告知可合作时间与适合的服务范围。`
+      : `I'm interested in the ${title || "partnership"} plan (${[price, term].filter(Boolean).join("; ")}). Please share availability and a tailored scope.`;
+    return;
+  }
+
+  if (isCalculatorOrder) {
+    const state = getCalculatorState();
+    const planTitle = activePackageId && packageDetails[activeLanguage][activePackageId]?.title;
+    const serviceLabel = copy[activeLanguage][{
+      design: "calculatorDesign",
+      development: "calculatorDevelopment",
+      both: "calculatorBoth",
+    }[state.serviceType] || "calculatorBoth"];
+    const timelineLabel = copy[activeLanguage][{
+      rush: "calculatorRush",
+      fast: "calculatorFast",
+      regular: "calculatorRegular",
+    }[state.timeline] || "calculatorRegular"];
+    const addOns = [
+      state.needContent ? copy[activeLanguage].calculatorContent : "",
+      state.needSEO ? copy[activeLanguage].calculatorSeo : "",
+    ].filter(Boolean);
+    const estimate = formatCalculatorPrice(calculatePrice(state));
+    if (interest && !interest.value) interest.value = "Other";
+    message.value = activeLanguage === "zh"
+      ? `我想咨询这个网站项目估价：${planTitle ? `\n所选方案：${planTitle}` : ""}\n服务类型：${serviceLabel}\n页面数量：${state.pages} 页\n增值服务：${addOns.length ? addOns.join("、") : "无"}\n时间要求：${timelineLabel}\n当前预估：${estimate}。请帮我确认具体范围与报价。`
+      : `I'd like to discuss this website estimate:${planTitle ? `\nSelected plan: ${planTitle}` : ""}\nService: ${serviceLabel}\nPages: ${state.pages}\nAdd-ons: ${addOns.length ? addOns.join(", ") : "None"}\nTimeline: ${timelineLabel}\nCurrent estimate: ${estimate}. Please confirm the scope and final quote.`;
+  }
 }
 
 function closeInquiry() {
@@ -1672,6 +1758,7 @@ inquiryOpeners.forEach((opener) => {
 });
 inquiryModal?.querySelectorAll("[data-inquiry-close]").forEach((closer) => closer.addEventListener("click", closeInquiry));
 inquiryModal?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" || event.key === "Tab") event.stopPropagation();
   if (event.key === "Escape") closeInquiry();
   if (event.key !== "Tab" || !inquiryPanel) return;
   const focusable = Array.from(inquiryPanel.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter((element) => !element.disabled);
@@ -1711,6 +1798,7 @@ if (inquiryForm) {
       email: String(formData.get("email") || "").trim(),
       company: String(formData.get("company") || "").trim(),
       interest: String(formData.get("interest") || ""),
+      selected_plan: String(formData.get("selected_plan") || "").trim(),
       message: String(formData.get("message") || "").trim(),
       _subject: activeLanguage === "zh" ? "Click Talk 项目咨询" : "Click Talk project enquiry",
       _template: "table",
@@ -1741,6 +1829,7 @@ if (inquiryForm) {
         throw new Error("Submission was not accepted");
       }
       inquiryForm.reset();
+      inquiryForm.querySelector("[data-inquiry-context]").hidden = true;
       showStatus("inquirySuccess", "success");
     } catch {
       showStatus("inquiryError", "error");
@@ -1850,6 +1939,8 @@ function renderProjectCase(projectId) {
     projectPanel.classList.toggle("project-yoga-detail", projectId === "yoga");
     projectPanel.classList.toggle("project-jewelry-detail", projectId === "jewelry");
     projectPanel.classList.toggle("project-crystal-detail", projectId === "crystal");
+    // Only prepare the selected project's scene/feedback strip, not all four.
+    projectPanel.querySelectorAll(`.${projectId}-project-sections [data-hair-feedback-loop], .${projectId}-project-sections [data-yoga-scene-loop], .${projectId}-project-sections [data-case-scene-loop]`).forEach(initializeHairFeedbackLoop);
   }
   const projectModeControls = document.querySelector(".project-mode-controls");
   if (projectModeControls) projectModeControls.remove();
@@ -1940,6 +2031,13 @@ function renderProjectCase(projectId) {
   document.querySelector("[data-project-focus]").textContent = project.focus;
   document.querySelector("[data-project-format]").textContent = project.format;
   document.querySelector("[data-project-role]").textContent = project.role;
+  const projectInquiry = document.querySelector("[data-project-inquiry]");
+  if (projectInquiry) {
+    projectInquiry.dataset.inquiryInterest = "Live Commerce & Market Development";
+    projectInquiry.dataset.inquirySelection = activeLanguage === "zh"
+      ? `项目：${project.title}`
+      : `Project: ${project.title}`;
+  }
   const roleLabel = document.querySelector("[data-copy='projectRoleLabel']");
   if (roleLabel) {
     roleLabel.textContent = projectId === "hair" || projectId === "yoga" || projectId === "jewelry" || projectId === "crystal"
@@ -1989,7 +2087,7 @@ if (cupGallery && cupDetailStrip) {
 
     const controls = document.createElement("div");
     controls.className = "content-cup-controls";
-    controls.innerHTML = '<button type="button" data-cup-gallery-prev aria-label="Previous cup image"><span class="material-icons" aria-hidden="true">arrow_back</span></button><button type="button" data-cup-gallery-next aria-label="Next cup image"><span class="material-icons" aria-hidden="true">arrow_forward</span></button>';
+    controls.innerHTML = '<button type="button" data-cup-gallery-prev aria-label="Previous cup image"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" data-cup-gallery-next aria-label="Next cup image"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>';
     headingBar.append(controls);
     previousButton = controls.querySelector("[data-cup-gallery-prev]");
     nextButton = controls.querySelector("[data-cup-gallery-next]");
@@ -2173,6 +2271,7 @@ function setProjectGalleryMode(mode) {
     button.setAttribute("aria-pressed", String(active));
   });
   renderProjectGallery(mode, projectGalleryRotation);
+  window.ClickTalkMotion.refresh();
 }
 
 projectModeButtons.forEach((button) => {
@@ -2190,25 +2289,13 @@ projectGalleryCards.forEach((card) => {
 });
 
 if (projectGallery) {
-  let projectGalleryLastFrame = 0;
   let crystalLoopCopy = null;
   let crystalLoopOffset = 0;
-  const animateProjectGallery = (timestamp) => {
+  window.ClickTalkMotion.frames(projectGallery, (timestamp, elapsed) => {
     const projectPanel = document.querySelector(".project-detail-panel");
-    const projectDetail = document.querySelector("#project-detail");
-    const shouldPause =
-      projectGalleryMode !== "ring" ||
-      !projectPanel?.classList.contains("project-hair-detail") ||
-      projectDetail?.hidden ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      document.hidden;
-
-    if (!shouldPause) {
-      if (projectGalleryLastFrame) {
-        const elapsed = Math.min(timestamp - projectGalleryLastFrame, 34);
-        projectGalleryRotation = (projectGalleryRotation - elapsed * 0.008) % 360;
-        renderProjectGallery("ring", projectGalleryRotation);
-      }
+    if (projectGalleryMode === "ring" && projectPanel?.classList.contains("project-hair-detail") && elapsed) {
+      projectGalleryRotation = (projectGalleryRotation - elapsed * 0.008) % 360;
+      renderProjectGallery("ring", projectGalleryRotation);
     }
 
     if (projectPanel?.classList.contains("project-crystal-detail")) {
@@ -2217,22 +2304,23 @@ if (projectGallery) {
         crystalLoopCopy = firstCopy;
         crystalLoopOffset = 0;
       }
-      if (firstCopy && !projectDetail?.hidden && !document.hidden &&
-          !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (firstCopy) {
         const firstCard = projectGalleryCards[0];
         const loopWidth = firstCopy.offsetLeft - firstCard.offsetLeft;
-        if (loopWidth > 0 && projectGalleryLastFrame) {
-          const elapsed = Math.min(timestamp - projectGalleryLastFrame, 34);
+        if (loopWidth > 0 && elapsed) {
           crystalLoopOffset = (crystalLoopOffset + elapsed * 0.032) % loopWidth;
           projectGallery.scrollLeft = crystalLoopOffset;
         }
       }
     }
 
-    projectGalleryLastFrame = timestamp;
-    window.requestAnimationFrame(animateProjectGallery);
-  };
-  window.requestAnimationFrame(animateProjectGallery);
+  }, {
+    enabled: () => {
+      const panel = projectGallery.closest(".project-detail-panel");
+      return (projectGalleryMode === "ring" && panel?.classList.contains("project-hair-detail")) ||
+        (panel?.classList.contains("project-crystal-detail") && !!projectGallery.querySelector("[data-project-loop-copy]"));
+    },
+  });
 }
 
 document.querySelectorAll(".history-photo-strip").forEach((strip) => {
@@ -2369,7 +2457,7 @@ document.querySelectorAll("[data-auto-carousel]").forEach((gallery) => {
   gallery.resetBounceCards = resetCards;
   resetCards();
 
-  window.setInterval(() => {
+  window.ClickTalkMotion.interval(gallery, () => {
     const entry = gallery.closest(".history-entry");
     if (
       document.hidden ||
@@ -2387,7 +2475,7 @@ document.querySelectorAll("[data-auto-carousel]").forEach((gallery) => {
 document.querySelectorAll("[data-history-fixed]").forEach((gallery) => {
   const images = [...gallery.querySelectorAll("img")];
   let activeIndex = 0;
-  window.setInterval(() => {
+  window.ClickTalkMotion.interval(gallery, () => {
     if (document.hidden || !gallery.closest(".history-entry")?.classList.contains("is-active")) return;
     const nextIndex = (activeIndex + 1) % images.length;
     if (!images[nextIndex].complete || !images[nextIndex].naturalWidth) return;
@@ -2400,20 +2488,30 @@ document.querySelectorAll("[data-history-fixed]").forEach((gallery) => {
 });
 
 // A seamless filmstrip for journey photographs and video.
-document.querySelectorAll("[data-history-smooth]").forEach((gallery) => {
+function hydrateDeferredGallery(gallery) {
+  gallery.querySelectorAll("[data-gallery-src]").forEach((media) => {
+    if (media.tagName === "IMG") { media.decoding = "async"; media.loading = "eager"; }
+    media.src = media.dataset.gallerySrc;
+    media.removeAttribute("data-gallery-src");
+  });
+}
+
+function initializeHistoryFilmstrip(gallery) {
+  if (!gallery || gallery.dataset.historyInitialized === "true") return;
+  gallery.dataset.historyInitialized = "true";
   const track = gallery.querySelector(".history-smooth-track");
   const group = gallery.querySelector(".history-smooth-group");
   group.querySelectorAll("figure").forEach((figure) => {
     const media = figure.querySelector("img, video");
     figure.style.setProperty("--history-media-ratio", Number(media.getAttribute("width")) / Number(media.getAttribute("height")));
-    if (media.tagName === "IMG") media.loading = "eager";
   });
   const duplicate = group.cloneNode(true);
   duplicate.setAttribute("aria-hidden", "true");
   duplicate.inert = true;
-  duplicate.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
   duplicate.querySelectorAll("video").forEach((video) => { video.controls = false; });
   track.append(duplicate);
+  window.ClickTalkMotion.track(gallery, track);
+  hydrateDeferredGallery(gallery);
   const originalFigures = [...group.children];
   const updateSpeed = () => {
     let distance = group.getBoundingClientRect().width;
@@ -2459,7 +2557,7 @@ document.querySelectorAll("[data-history-smooth]").forEach((gallery) => {
     observer.observe(video);
   });
   document.addEventListener("visibilitychange", () => videos.forEach(syncVideo));
-});
+}
 
 const historyYearTabs = [...document.querySelectorAll(".history-year-tab")];
 const historyEntries = [...document.querySelectorAll(".history-timeline .history-entry")];
@@ -2488,6 +2586,7 @@ function setHistoryYear(year) {
     item.hidden = !selected;
     item.classList.toggle("is-active", selected);
   });
+  initializeHistoryFilmstrip(entry?.querySelector("[data-history-smooth]"));
   entry?.querySelector("[data-auto-carousel]")?.resetBounceCards?.();
   scheduleHeaderState();
 }
@@ -2554,8 +2653,20 @@ function openDetail(detail, trigger) {
   detail.hidden = false;
   document.body.classList.add("detail-open");
   detail.setAttribute("aria-hidden", "false");
-  requestAnimationFrame(() => detail.classList.add("is-open"));
-  detail.querySelector(".service-detail-close").focus();
+  const resetProjectScroll = () => {
+    if (detail !== detailByTrigger.project) return;
+    // All cases reuse this scroller. Never inherit the previous case's position.
+    detail.scrollTop = 0;
+    detail.querySelector(".project-detail-panel").scrollTop = 0;
+  };
+  resetProjectScroll();
+  detail.querySelector(".service-detail-close").focus({ preventScroll: true });
+  requestAnimationFrame(() => {
+    if (activeDetail !== detail || detail.hidden) return;
+    detail.classList.add("is-open");
+    // Reapply after layout so scroll anchoring cannot restore the old position.
+    resetProjectScroll();
+  });
 }
 
 function closeDetail(detail = activeDetail) {
@@ -2632,7 +2743,7 @@ function renderPackageDetail(packageId) {
     if (value) field.textContent = value;
   });
   if (packageOrderLink) {
-    packageOrderLink.href = `mailto:yibangecommerce@outlook.com?subject=${encodeURIComponent(`Click Talk ${plan.title} package`)}`;
+    packageOrderLink.href = "#contact";
   }
 }
 
@@ -2711,11 +2822,7 @@ function updateCalculator() {
   calculatorFreelancer.textContent = formatCalculatorPrice(calculateFreelancerCost(state));
   calculatorPages.style.setProperty("--calculator-progress", `${((state.pages - 1) / 29) * 100}%`);
   if (calculatorOrder) {
-    const planName = activePackageId && packageDetails[activeLanguage][activePackageId]
-      ? packageDetails[activeLanguage][activePackageId].title
-      : "project";
-    const summary = `${planName} package estimate: ${formatCalculatorPrice(total)} for ${state.pages} pages`;
-    calculatorOrder.href = `mailto:yibangecommerce@outlook.com?subject=${encodeURIComponent(`Click Talk ${planName} order`)}&body=${encodeURIComponent(summary)}`;
+    calculatorOrder.href = "#contact";
   }
 }
 
@@ -2769,6 +2876,27 @@ document.querySelectorAll('.site-footer a[href^="#"]:not([data-detail-trigger]):
 });
 
 document.addEventListener("keydown", (event) => {
+  if (inquiryModal && !inquiryModal.hidden) return;
+  if (event.key === "Tab" && activeDetail) {
+    const dialog = activeDetail.querySelector('[role="dialog"]');
+    if (dialog) {
+      const focusable = Array.from(dialog.querySelectorAll(
+        'a[href], area[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
+      )).filter((element) => !element.closest("[hidden]") && element.getAttribute("aria-hidden") !== "true" && element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first) {
+        event.preventDefault();
+        dialog.focus();
+      } else if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  }
   if (event.key === "Escape" && activeDetail) {
     if (activeDetail === detailByTrigger.project && window.location.hash.startsWith("#project-")) {
       window.history.pushState({}, "", "#project");
@@ -2969,12 +3097,24 @@ function initializeHairFeedbackLoop(gallery) {
   const group = document.createElement("div");
   group.className = "hair-feedback-group";
   group.append(...figures);
-  const copy = group.cloneNode(true);
-  copy.setAttribute("aria-hidden", "true");
-  copy.querySelectorAll("a").forEach((link) => { link.tabIndex = -1; });
-  track.append(group, copy);
+  const duplicate = group.cloneNode(true);
+  duplicate.setAttribute("aria-hidden", "true");
+  duplicate.querySelectorAll("a").forEach((link) => { link.tabIndex = -1; });
+  track.append(group, duplicate);
   gallery.append(track);
-  gallery.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
+  window.ClickTalkMotion.track(gallery, track);
+  hydrateDeferredGallery(gallery);
+
+  const playbackToggle = gallery.querySelector("[data-hair-feedback-toggle]");
+  playbackToggle?.addEventListener("click", () => {
+    const paused = track.classList.toggle("is-paused");
+    const label = playbackToggle.querySelector("[data-copy]");
+    const labelKey = paused ? "hairFeedbackResume" : "hairFeedbackPause";
+    if (label) {
+      label.dataset.copy = labelKey;
+      label.textContent = copy[activeLanguage][labelKey];
+    }
+  });
 
   const updateDuration = () => {
     const width = group.getBoundingClientRect().width;
@@ -2985,9 +3125,7 @@ function initializeHairFeedbackLoop(gallery) {
   updateDuration();
 }
 
-initializeHairFeedbackLoop(document.querySelector("[data-hair-feedback-loop]"));
-initializeHairFeedbackLoop(document.querySelector("[data-yoga-scene-loop]"));
-document.querySelectorAll("[data-case-scene-loop]").forEach(initializeHairFeedbackLoop);
+// Scene and feedback strips are initialized by renderProjectCase on first use.
 
 // Apply the active language once after every inner-page module is initialized.
 // This keeps hardcoded first-paint labels and dynamic detail content in sync.
@@ -3126,8 +3264,7 @@ function setupServiceSections(reel, prefix, panels, galleries, buttons) {
   };
 }
 
-// The full-width step selector jumps to each copy panel and its gallery.
-// Mixed portrait and landscape images retain their source ratio.
+// Operations reads as a photo essay; each step keeps all of its images visible.
 const operationsReel = document.querySelector("[data-operations-reel]");
 if (operationsReel) {
   const panels = [...operationsReel.querySelectorAll("[data-reel-panel]")];
@@ -3153,90 +3290,68 @@ if (operationsReel) {
     button.addEventListener("click", () => showOperationsStep(index));
   });
 
-  galleries.forEach((stage, groupIndex) => {
-    const cards = [...stage.querySelectorAll("[data-group-card]")];
-    const currentLabel = stage.querySelector("[data-group-current]");
-    if (cards.length < 2) return;
+  const viewer = document.createElement("dialog");
+  viewer.className = "operations-image-viewer";
+  viewer.setAttribute("aria-label", "Image preview");
+  viewer.innerHTML = '<button class="operations-image-close" type="button" autofocus aria-label="Close image preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><figure><img alt="" /><figcaption></figcaption></figure>';
+  document.body.append(viewer);
+  const previewImage = viewer.querySelector("img");
+  const previewCaption = viewer.querySelector("figcaption");
+  const closePreview = viewer.querySelector("button");
+  let previewTrigger = null;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let currentIndex = 0;
-    let hovering = false;
-    let dragging = false;
-    let pointerY = 0;
-    let dragDistance = 0;
-    let moveTimer = 0;
+  closePreview.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("keydown", (event) => {
+    // Native dialog handles focus and Escape, without reaching the service drawer.
+    if (event.key === "Tab" || event.key === "Escape") event.stopPropagation();
+  });
+  viewer.addEventListener("click", (event) => {
+    if (event.target !== viewer) return;
+    const rect = viewer.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
+  });
+  viewer.addEventListener("close", () => {
+    previewImage.removeAttribute("src");
+    previewCaption.textContent = "";
+    previewTrigger?.focus({ preventScroll: true });
+    previewTrigger = null;
+  });
 
-    function renderGroupRing(animate = true) {
-      if (animate) {
-        stage.classList.add("is-moving");
-        window.clearTimeout(moveTimer);
-        moveTimer = window.setTimeout(() => stage.classList.remove("is-moving"), 720);
+  galleries.forEach((stage) => {
+    const cards = [...stage.querySelectorAll(".operations-group-card")];
+    stage.className = `operations-photo-grid${cards.length === 1 ? " operations-photo-grid--single" : ""}`;
+    stage.removeAttribute("tabindex");
+    stage.removeAttribute("data-group-stage");
+    stage.setAttribute("role", "group");
+    stage.querySelector(".operations-group-count")?.remove();
+
+    cards.forEach((card) => {
+      const portrait = card.classList.contains("is-portrait");
+      const image = card.querySelector("img");
+      const button = card.tagName === "BUTTON" ? card : document.createElement("button");
+      if (button !== card) {
+        button.append(image);
+        card.replaceWith(button);
       }
-      cards.forEach((card, index) => {
-        const offset = index === currentIndex ? 0 : (index > currentIndex ? 1 : -1);
-        card.style.setProperty("--group-y", `${offset * 155}px`);
-        card.style.setProperty("--group-angle", `${offset * -11}deg`);
-        card.style.setProperty("--group-scale", offset === 0 ? "1" : ".76");
-        card.style.setProperty("--group-opacity", offset === 0 ? "1" : ".34");
-        card.style.zIndex = offset === 0 ? "3" : "1";
-        card.classList.toggle("is-active", offset === 0);
-        card.tabIndex = offset === 0 ? 0 : -1;
-        card.setAttribute("aria-hidden", String(offset !== 0));
+      button.type = "button";
+      button.className = `operations-photo${portrait ? " operations-photo--portrait" : ""}`;
+      button.removeAttribute("data-group-card");
+      button.setAttribute("aria-haspopup", "dialog");
+      button.insertAdjacentHTML("beforeend", '<span class="operations-photo-zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M10.5 7.5v6m-3-3h6"/></svg></span>');
+      button.addEventListener("click", () => {
+        previewTrigger = button;
+        previewImage.src = image.currentSrc || image.src;
+        previewImage.alt = image.alt;
+        previewCaption.textContent = image.alt;
+        viewer.setAttribute("aria-label", image.alt);
+        closePreview.setAttribute("aria-label", activeLanguage === "zh" ? "关闭图片预览" : "Close image preview");
+        viewer.showModal();
       });
-      if (currentLabel) currentLabel.textContent = String(currentIndex + 1).padStart(2, "0");
-    }
-
-    function showCard(index) {
-      currentIndex = (index % cards.length + cards.length) % cards.length;
-      renderGroupRing();
-    }
-
-    cards.forEach((card, index) => card.addEventListener("click", () => showCard(index)));
-    stage.addEventListener("mouseenter", () => { hovering = true; });
-    stage.addEventListener("mouseleave", () => { hovering = false; });
-    stage.addEventListener("pointerdown", (event) => {
-      if (event.pointerType !== "mouse" || event.button !== 0) return;
-      dragging = true;
-      pointerY = event.clientY;
-      dragDistance = 0;
-      stage.classList.add("is-dragging");
-      stage.setPointerCapture(event.pointerId);
     });
-    stage.addEventListener("pointermove", (event) => {
-      if (!dragging) return;
-      const delta = event.clientY - pointerY;
-      dragDistance += delta;
-      pointerY = event.clientY;
-      if (Math.abs(dragDistance) < 48) return;
-      showCard(currentIndex + (dragDistance < 0 ? 1 : -1));
-      dragDistance = 0;
-    });
-    function releaseGroupRing(event) {
-      if (!dragging) return;
-      dragging = false;
-      stage.classList.remove("is-dragging");
-      if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
-    }
-    stage.addEventListener("pointerup", releaseGroupRing);
-    stage.addEventListener("pointercancel", releaseGroupRing);
-    stage.addEventListener("keydown", (event) => {
-      if (["ArrowDown", "ArrowRight"].includes(event.key)) {
-        event.preventDefault();
-        showCard(currentIndex + 1);
-      } else if (["ArrowUp", "ArrowLeft"].includes(event.key)) {
-        event.preventDefault();
-        showCard(currentIndex - 1);
-      }
-    });
-
-    window.setInterval(() => {
-      if (!stage.hidden && !reducedMotion.matches && !hovering && !dragging && !document.hidden) showCard(currentIndex + 1);
-    }, 3500 + groupIndex * 350);
-
-    renderGroupRing(false);
   });
 
   showOperationsStep(0, false);
+  if (window.location.hash === "#operations-detail") openDetail(operationsReel.closest(".service-detail"));
 }
 
 const contentReel = document.querySelector("[data-content-reel]");
@@ -3346,7 +3461,7 @@ if (contentReel) {
     });
   }
 
-  window.setInterval(() => {
+  if (productionGallery) window.ClickTalkMotion.interval(productionGallery, () => {
     if (productionGallery && !productionGallery.hidden && !reducedMotion.matches && !hovering && !dragging && !document.hidden) {
       showContentCard(currentIndex + 1);
     }
@@ -3455,7 +3570,7 @@ if (livestreamReel) {
     });
   }
 
-  window.setInterval(() => {
+  if (peopleGallery && peopleCards.length > 1) window.ClickTalkMotion.interval(peopleGallery, () => {
     if (peopleCards.length > 1 && peopleGallery && !peopleGallery.hidden && !reducedMotion.matches && !hovering && !dragging && !document.hidden) {
       showLivestreamCard(currentIndex + 1);
     }
@@ -3490,6 +3605,7 @@ if (trainingReel) {
       copy.querySelectorAll("img").forEach((image) => { image.loading = "eager"; });
       track.append(group, copy);
       strip.append(track);
+      window.ClickTalkMotion.track(stage, track);
       const updateSpeed = () => {
         track.style.setProperty("--activities-duration", `${Math.max(1, group.getBoundingClientRect().width / 32)}s`);
       };
@@ -3583,7 +3699,7 @@ if (trainingReel) {
       }
     });
 
-    window.setInterval(() => {
+    if (cards.length > 1) window.ClickTalkMotion.interval(stage, () => {
       if (!stage.hidden && !reducedMotion.matches && !hovering && !dragging && !document.hidden) {
         showTrainingCard(currentIndex + 1);
       }

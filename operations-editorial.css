@@ -1,0 +1,186 @@
+/* Operations photo layout. Other service galleries retain their own styles. */
+#services #operations-detail .service-reading-body > .service-reading-section {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+#services #operations-detail .service-reading-body .operations-reel-copy {
+  grid-column: 1 / -1;
+}
+
+#services #operations-detail .service-reading-body .operations-reel-panel h3 {
+  max-width: none;
+}
+
+#services #operations-detail .operations-photo-grid {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+  min-width: 0;
+}
+
+#services #operations-detail .operations-photo-grid[data-step-gallery="1"] {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+}
+
+#services #operations-detail .operations-photo-grid--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#services #operations-detail .operations-photo {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: zoom-in;
+  touch-action: pan-y;
+}
+
+#services #operations-detail .operations-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  object-position: top left;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  -webkit-box-reflect: unset;
+}
+
+#services #operations-detail .operations-photo--portrait img {
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+}
+
+#services #operations-detail .operations-photo-grid--single .operations-photo {
+  width: fit-content;
+  max-width: 100%;
+}
+
+#services #operations-detail .operations-photo-grid--single img {
+  width: auto;
+  max-width: 100%;
+  max-height: 420px;
+}
+
+#services #operations-detail .operations-photo:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+
+#services #operations-detail .operations-photo-zoom {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+#services #operations-detail .operations-photo:hover .operations-photo-zoom,
+#services #operations-detail .operations-photo:focus-visible .operations-photo-zoom {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.operations-image-viewer {
+  width: min(1060px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 60px 20px 20px;
+  overflow: auto;
+  border: 0;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.operations-image-viewer::backdrop {
+  background: rgba(10, 30, 52, .85);
+}
+
+.operations-image-viewer figure {
+  margin: 0;
+}
+
+.operations-image-viewer img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 168px);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.operations-image-viewer figcaption {
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.operations-image-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.operations-image-close:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.operations-image-close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  #services #operations-detail .operations-photo-grid,
+  #services #operations-detail .operations-photo-grid[data-step-gallery="1"] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  #services #operations-detail .operations-photo img {
+    max-height: 420px;
+  }
+
+  .operations-image-viewer {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}

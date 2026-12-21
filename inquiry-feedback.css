@@ -1,0 +1,32 @@
+/* The controls stay outside the moving track and remain comfortable on touch screens. */
+.hair-feedback-controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+.hair-feedback-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--divider);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 14px/1.4 "Helvetica Neue", Arial, sans-serif;
+  cursor: pointer;
+}
+.hair-feedback-toggle svg { width: 16px; height: 16px; }
+.hair-feedback-toggle .feedback-play-icon { display: none; }
+.hair-feedback-gallery:has(.hair-feedback-track.is-paused) .feedback-pause-icon { display: none; }
+.hair-feedback-gallery:has(.hair-feedback-track.is-paused) .feedback-play-icon { display: block; }
+.hair-feedback-toggle:hover { background: var(--ink); color: var(--paper); }
+.hair-feedback-toggle:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; }
+#project-detail .hair-feedback-gallery .hair-feedback-track.is-paused { animation-play-state: paused; }
+.inquiry-fields .inquiry-context[hidden] { display: none; }
+.inquiry-fields .inquiry-context textarea { background: rgba(18, 58, 99, .04); font-size: 16px; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) {
+  .hair-feedback-controls { display: none; }
+}

@@ -1,0 +1,26 @@
+/* Make the quieter supporting text readable on phones without changing the hero treatment. */
+@media (max-width: 600px) {
+  .hero--centered .hero-statement {
+    width: auto;
+    max-width: calc(100vw - 36px);
+    font-size: clamp(14px, 3.8vw, 16px);
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 880px) {
+  .case-study-card--row .case-study-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 14px;
+  }
+
+  .team-badge-flip {
+    min-height: 44px;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+}

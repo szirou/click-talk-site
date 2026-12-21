@@ -1,0 +1,94 @@
+/* Detail-page roles: one display face, one scale per heading level.
+   Keep project photography, ring geometry, service navigation and team intact. */
+:is(#services, #project-detail) {
+  --detail-display-font: Georgia, "Times New Roman", "Songti SC", STSong, SimSun, serif;
+  --detail-label-font: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --detail-title-size: clamp(42px, 6vw, 84px);
+  --detail-section-size: clamp(32px, 4vw, 56px);
+  --detail-heading-leading: 1.05;
+  --detail-heading-tracking: -.025em;
+}
+
+#services :is(.operations-intro, .content-intro, .livestream-system-intro, .training-intro) > h2,
+#project-detail .project-detail-panel :is(.hair-hero-overlay, .yoga-hero-overlay, .case-hero-overlay) > h2 {
+  font-family: var(--detail-display-font);
+  font-size: var(--detail-title-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: var(--detail-heading-leading);
+  letter-spacing: var(--detail-heading-tracking);
+  text-wrap: balance;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+#services :is(#operations-detail, #content-detail, #creator-detail, #training-detail) .service-reading-body :is(.operations-reel-panel, .content-reel-panel, .livestream-reel-panel, .training-reel-panel) h3,
+#project-detail .project-detail-panel :is(.hair-project-section, .yoga-project-section, .jewelry-project-section, .crystal-project-section) h3 {
+  font-family: var(--detail-display-font);
+  font-size: var(--detail-section-size);
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: var(--detail-heading-tracking);
+  text-wrap: balance;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+#project-detail .project-detail-panel :is(.hair-project-section, .yoga-project-section, .jewelry-project-section, .crystal-project-section) article h4 {
+  font-family: var(--detail-label-font);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .06em;
+}
+
+/* Remove the stacked padding/margins around the ring, not the photographs. */
+#project-detail .project-detail-panel.project-hair-detail > .project-detail-copy {
+  padding-top: 24px;
+}
+
+#project-detail .project-hair-detail .hair-project-sections {
+  margin-top: 32px;
+}
+
+#project-detail .project-hair-detail .hair-system-section {
+  padding-top: 32px;
+}
+
+/* Match the four project documents' section rhythm. */
+#project-detail .project-detail-panel :is(.hair-project-section, .yoga-project-section, .jewelry-project-section, .crystal-project-section):not(.hair-system-section, .yoga-method-section, .jewelry-approach-section, .crystal-lens-section, .hair-closing-section, .yoga-closing-section, .case-closing-section) {
+  padding-block: 40px 48px;
+}
+
+html[lang="zh-CN"] :is(#services, #project-detail) {
+  --detail-heading-leading: 1.18;
+  --detail-heading-tracking: 0;
+}
+
+html[lang="zh-CN"] #services :is(#operations-detail, #content-detail, #creator-detail, #training-detail) .service-reading-body :is(.operations-reel-panel, .content-reel-panel, .livestream-reel-panel, .training-reel-panel) h3,
+html[lang="zh-CN"] #project-detail .project-detail-panel :is(.hair-project-section, .yoga-project-section, .jewelry-project-section, .crystal-project-section) h3 {
+  font-size: var(--detail-section-size);
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+@media (max-width: 720px) {
+  :is(#services, #project-detail) {
+    --detail-title-size: clamp(36px, 10vw, 58px);
+    --detail-section-size: clamp(28px, 7.5vw, 40px);
+  }
+
+  #project-detail .project-detail-panel.project-hair-detail > .project-detail-copy {
+    padding-top: 16px;
+  }
+
+  #project-detail .project-hair-detail .hair-project-sections {
+    margin-top: 24px;
+  }
+
+  #project-detail .project-hair-detail .hair-system-section {
+    padding-top: 24px;
+  }
+}
