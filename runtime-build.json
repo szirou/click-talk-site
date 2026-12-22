@@ -12,9 +12,9 @@
   ],
   "previousCssRequests": 9,
   "cssRequests": 1,
-  "previousCssBytes": 377188,
-  "cssBytes": 371013,
+  "previousCssBytes": 377183,
+  "cssBytes": 371008,
   "duplicateRulesRemoved": 6,
   "normalizedCssUnchanged": true,
-  "jsBytes": 219904
+  "jsBytes": 218708
 }
