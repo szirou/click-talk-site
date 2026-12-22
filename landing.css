@@ -42,7 +42,7 @@
 .landing-foot span::before { content: ''; width: 12px; height: 12px; flex: none; background: coral; border-radius: 50%; }
 .landing-foot a { font-size: 26px; color: white; text-decoration: none; }
 #top:not(.is-scrolled) { background: #042b49; color: #fff; border-bottom: 1px solid #638092; }
-#top .brand-lockup { font-size: clamp(17px,1.8vw,30px); }
+#top .brand-lockup { font-size: clamp(20px,2.25vw,36px); }
 [data-category-field][hidden] { display: none; }
 .locale-picker, .desktop-nav > .nav-dropdown { position: relative; }
 .locale-picker summary { display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none; font-weight: 650; font-size: 12px; }
